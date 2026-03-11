@@ -5,7 +5,8 @@ fetch("https://crudcrud.com/api/ede4542b48224c91a899453a9adfae69/clientes")
 .then((listaDeClientes) => {
     listaDeClientes.forEach(cliente => {
 
-        const item = document.createElement("li");  
+        const item = document.createElement("li");
+        item.innerHTML =`${cliente.descricao}`+ ` ID:${cliente._id}`;  
         clientes.appendChild(item);
     });
 });
@@ -39,11 +40,10 @@ document.getElementById("deletar").addEventListener("click", ()=>{
          headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({idd : idd})
 });
 })
 document.getElementById("deletar").addEventListener("click", ()=>{
-window.location.reload()
+location.reload()
 })
 
         
